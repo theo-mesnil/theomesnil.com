@@ -22,10 +22,10 @@
 
 .company {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5.6vw, 6.5rem);
-  font-stretch: 75%;
-  font-weight: 800;
-  line-height: 1;
+  font-size: clamp(1.6rem, 3.5vw, 4.25rem);
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+  line-height: 1.1;
   color: var(--color-dark-900);
 }
 
@@ -44,4 +44,8 @@
     grid-template-columns: 1fr 7rem 24rem;
     align-items: baseline;
   }
+}
+
+.nowrap {
+  white-space: nowrap;
 }

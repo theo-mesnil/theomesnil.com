@@ -19,11 +19,11 @@ export default function Project({
   body,
   colors,
   facts,
-  fit,
   id,
   lead,
   links,
   name,
+  ratio,
   screens,
   words,
 }: ProjectType) {
@@ -31,10 +31,7 @@ export default function Project({
     '--accent': colors.accent || colors.ink,
     '--background': colors.background,
     '--ink': colors.ink,
-    '--ratio-narrow': fit.narrow.ratio,
-    '--ratio-wide': fit.wide.ratio,
-    '--stretch-narrow': `${fit.narrow.stretch}%`,
-    '--stretch-wide': `${fit.wide.stretch}%`,
+    '--ratio': ratio,
   } as CSSProperties
 
   return (

@@ -28,15 +28,14 @@
   column-gap: 0.4em;
   margin: var(--space-lg) 0 var(--space-xl);
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 8vw, 9.5rem);
-  font-weight: 800;
-  line-height: 1;
+  font-size: clamp(1.9rem, 5.8vw, 7rem);
+  font-weight: var(--display-weight);
+  line-height: 1.15;
 }
 
 .social {
-  font-stretch: 65%;
+  letter-spacing: var(--display-tracking);
   text-decoration: none;
-  transition: font-stretch 300ms;
 }
 
 .social:hover,

@@ -21,20 +21,15 @@ export type ProjectType = {
   body: string[]
   colors: { accent?: string; background: string; ink: string }
   facts: { label: string; value: string }[]
-  fit: { narrow: Fit; wide: Fit }
   id: string
   lead: string
   links: ProjectLink[]
   name: string
+  /** Width of the name divided by its font size, so that it fills its line */
+  ratio: number
   screens?: { alt: string; caption: string; image: StaticImageData }[]
   words?: string[]
 }
-
-/**
- * How a project name fills its line: `stretch` is the width of the letters (50 to 150),
- * `ratio` is the width of the name divided by its font size at that stretch.
- */
-type Fit = { ratio: number; stretch: number }
 
 export const projects: ProjectType[] = [
   {
@@ -48,7 +43,6 @@ export const projects: ProjectType[] = [
       { label: 'Released', value: '2026' },
       { label: 'Stack', value: 'Expo, React Native, TypeScript, Reanimated, Swift' },
     ],
-    fit: { narrow: { ratio: 3.323, stretch: 50 }, wide: { ratio: 5.445, stretch: 80 } },
     id: 'flytogether',
     lead: 'Every virtual pilot and controller online right now, on one map.',
     links: [
@@ -64,6 +58,7 @@ export const projects: ProjectType[] = [
       },
     ],
     name: 'FlyTogether',
+    ratio: 6.936,
     screens: [
       { alt: 'Map of France with live planes', caption: 'Live map', image: map },
       { alt: 'Details of a flight in progress', caption: 'Follow a flight', image: flight },
@@ -83,7 +78,6 @@ export const projects: ProjectType[] = [
       { label: 'Languages', value: 'English, French, German, Italian, Portuguese, Spanish' },
       { label: 'Stack', value: 'Expo, React Native, TypeScript, TanStack Query, Tailwind CSS' },
     ],
-    fit: { narrow: { ratio: 3.938, stretch: 50 }, wide: { ratio: 5.545, stretch: 70 } },
     id: 'whattowatch',
     lead: 'Tonight’s movie or series in four questions, and where to stream it.',
     links: [
@@ -99,6 +93,7 @@ export const projects: ProjectType[] = [
       },
     ],
     name: 'WhatToWatch',
+    ratio: 8.627,
     screens: [
       { alt: 'Discover screen with a featured movie', caption: 'Discover', image: home },
       { alt: 'A movie suggested for tonight', caption: 'Tonight’s pick', image: tonight },
@@ -117,13 +112,13 @@ export const projects: ProjectType[] = [
       { label: 'Since', value: 'February 2026' },
       { label: 'Stack', value: 'React Native, TypeScript' },
     ],
-    fit: { narrow: { ratio: 2.944, stretch: 125 }, wide: { ratio: 3.517, stretch: 150 } },
     id: 'pmu',
     lead: 'Horse racing, sports betting and poker, together in one app.',
     links: [
       { label: 'App Store', type: 'appStore', url: 'https://apps.apple.com/FR/app/id369344998' },
     ],
     name: 'PMU',
+    ratio: 2.778,
   },
   {
     body: [
@@ -137,7 +132,6 @@ export const projects: ProjectType[] = [
       { label: 'npm', value: '390 versions published since 2019' },
       { label: 'Stack', value: 'React, TypeScript, Tailwind CSS, Ariakit' },
     ],
-    fit: { narrow: { ratio: 3.197, stretch: 50 }, wide: { ratio: 5.155, stretch: 80 } },
     id: 'welcome-ui',
     lead: 'The open-source design system behind Welcome to the Jungle.',
     links: [
@@ -150,6 +144,7 @@ export const projects: ProjectType[] = [
       },
     ],
     name: 'Welcome UI',
+    ratio: 6.815,
     words: [
       'Accordion',
       'Alert',

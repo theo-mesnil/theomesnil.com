@@ -30,10 +30,13 @@
   --fontSize-3xl: 3rem; /* 48 */
   --fontSize-lead-sm: clamp(1.25rem, 1.7vw, 1.75rem);
   --fontSize-lead: clamp(1.75rem, 3.4vw, 3.75rem);
-  --fontSize-hero: clamp(3.4rem, 12vw, 15rem);
+  --fontSize-hero: clamp(2.375rem, 8.6vw, 11rem);
   --fontWeight-regular: 400;
   --fontWeight-medium: 500;
   --fontWeight-bold: 600;
+
+  --display-weight: 700;
+  --display-tracking: -0.05em;
 
   /* others */
   --gutter: clamp(1.25rem, 3.5vw, 4rem);

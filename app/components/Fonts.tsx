@@ -1,7 +1,6 @@
-import { Anybody, Instrument_Sans } from 'next/font/google'
+import { Instrument_Sans, Unbounded } from 'next/font/google'
 
-export const displayFont = Anybody({
-  axes: ['wdth'],
+export const displayFont = Unbounded({
   display: 'swap',
   subsets: ['latin'],
   variable: '--font-display',

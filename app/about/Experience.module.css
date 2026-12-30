@@ -7,10 +7,10 @@
 
 .company {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 6rem);
-  font-stretch: 75%;
-  font-weight: 800;
-  line-height: 1;
+  font-size: clamp(1.6rem, 3.2vw, 4rem);
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+  line-height: 1.1;
   margin-bottom: var(--space-sm);
 }
 

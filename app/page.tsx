@@ -25,7 +25,14 @@ const previously = [
 export default function Home() {
   return (
     <>
-      <Heading title="Lead front-end developer in Paris who likes interfaces 🌞">
+      <Heading
+        title={
+          <>
+            Lead <span className={styles.nowrap}>front-end</span> developer in Paris who likes
+            interfaces 🌞
+          </>
+        }
+      >
         I’m Théo. For more than ten years I’ve been building web and mobile interfaces with React,
         React Native and TypeScript, at work and on my own time. Here is what I’ve made.
       </Heading>
