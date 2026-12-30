@@ -1,74 +1,90 @@
-import Image, { ImageProps } from 'next/image'
-import { RiEarthFill, RiStarFill } from 'react-icons/ri'
+import Image from 'next/image'
+import { CSSProperties } from 'react'
+import { RiArticleFill, RiEarthFill } from 'react-icons/ri'
 import { SiApple, SiGithub, SiGoogleplay } from 'react-icons/si'
 
 import { Button } from './components/Button'
-import Text from './components/Text'
 import styles from './Project.module.css'
+import { ProjectLink, ProjectType } from './projects'
 
-export type ProjectProps = {
-  appleStore?: string
-  description: string
-  github?: string
-  googlePlay?: string
-  image: ImageProps['src']
-  name: string
-  stars?: string
-  website?: string
+const icons: Record<ProjectLink['type'], React.ComponentProps<typeof Button>['icon']> = {
+  appStore: SiApple,
+  article: RiArticleFill,
+  github: SiGithub,
+  googlePlay: SiGoogleplay,
+  website: RiEarthFill,
 }
 
 export default function Project({
-  appleStore,
-  description,
-  github,
-  googlePlay,
-  image,
+  body,
+  colors,
+  facts,
+  fit,
+  id,
+  lead,
+  links,
   name,
-  stars,
-  website,
-}: ProjectProps) {
+  screens,
+  words,
+}: ProjectType) {
+  const variables = {
+    '--accent': colors.accent || colors.ink,
+    '--background': colors.background,
+    '--ink': colors.ink,
+    '--ratio-narrow': fit.narrow.ratio,
+    '--ratio-wide': fit.wide.ratio,
+    '--stretch-narrow': `${fit.narrow.stretch}%`,
+    '--stretch-wide': `${fit.wide.stretch}%`,
+  } as CSSProperties
+
   return (
-    <article className={styles.project}>
-      <div className={styles.title}>
-        <Text variant="h3">{name}</Text>
-        {stars && (
-          <Text className={styles.stars} variant="xs">
-            {stars}
-            <RiStarFill className={styles.icon} />
-          </Text>
-        )}
+    <article className={styles.project} id={id} style={variables}>
+      <div className={styles.nameLine}>
+        <h2 className={styles.name}>{name}</h2>
       </div>
-      <Text className={styles.description} variant="sm">
-        {description}
-      </Text>
-      <div className={styles.buttons}>
-        {github && (
-          <Button href={`https://www.github.com/${github}`} icon={SiGithub}>
-            Github
-          </Button>
-        )}
-        {website && (
-          <Button href={website} icon={RiEarthFill} rel="noopener referer" target="_blank">
-            Visit Website
-          </Button>
-        )}
-        {appleStore && (
-          <Button href={`https://apps.apple.com/us/app/${appleStore}`} icon={SiApple}>
-            App Store
-          </Button>
-        )}
-        {googlePlay && (
-          <Button
-            href={`https://play.google.com/store/apps/details?id=${googlePlay}`}
-            icon={SiGoogleplay}
-          >
-            Google Play
-          </Button>
-        )}
+
+      <div className={styles.story}>
+        <p className={styles.lead}>{lead}</p>
+        <div className={styles.details}>
+          {body.map(paragraph => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <dl className={styles.facts}>
+            {facts.map(({ label, value }) => (
+              <div className={styles.fact} key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className={styles.links}>
+            {links.map(({ label, type, url }) => (
+              <Button aria-label={`${name}, ${label}`} href={url} icon={icons[type]} key={url}>
+                {label}
+              </Button>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className={styles.image}>
-        <Image alt={`${name} cover`} fill placeholder="blur" src={image} />
-      </div>
+
+      {screens && (
+        <ul aria-label={`${name} screens`} className={styles.screens} tabIndex={0}>
+          {screens.map(({ alt, caption, image }) => (
+            <li key={caption}>
+              <Image alt={alt} className={styles.screen} src={image} />
+              <span className={styles.caption}>{caption}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {words && (
+        <ul aria-label={`${name} components`} className={styles.words}>
+          {words.map(word => (
+            <li key={word}>{word}</li>
+          ))}
+        </ul>
+      )}
     </article>
   )
 }

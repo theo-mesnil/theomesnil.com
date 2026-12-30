@@ -1,13 +1,14 @@
-import { Roboto, Viga } from 'next/font/google'
+import { Anybody, Instrument_Sans } from 'next/font/google'
 
-export const vigaFont = Viga({
+export const displayFont = Anybody({
+  axes: ['wdth'],
   display: 'swap',
   subsets: ['latin'],
-  weight: '400',
+  variable: '--font-display',
 })
 
-export const robotoFont = Roboto({
+export const textFont = Instrument_Sans({
   display: 'swap',
   subsets: ['latin'],
-  weight: ['300', '500', '700'],
+  variable: '--font-text',
 })

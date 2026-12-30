@@ -1,5 +1,3 @@
-import Text from '../Text'
-import Wording from '../Wording'
 import styles from './index.module.css'
 
 interface HeadingProps {
@@ -10,10 +8,8 @@ interface HeadingProps {
 export default function Heading({ children, title }: HeadingProps) {
   return (
     <div className={styles.heading}>
-      <Text className={`${!!children ? styles.title : ''}`} variant="h1">
-        {title}
-      </Text>
-      {children && <Wording>{children}</Wording>}
+      <h1 className={styles.title}>{title}</h1>
+      {children && <p className={styles.intro}>{children}</p>}
     </div>
   )
 }

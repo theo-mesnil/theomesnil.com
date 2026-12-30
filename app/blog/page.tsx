@@ -42,7 +42,7 @@ const posts = [
 export default function Blog() {
   return (
     <section>
-      <Heading title="Last content" />
+      <Heading title="Talks and writing" />
       <div className={styles.posts}>
         {posts.map(post => (
           <Post {...post} key={`post_${post.date}`} />

@@ -1,12 +1,6 @@
 .posts {
+  padding: 0 var(--gutter) var(--section);
   display: grid;
   grid-template-columns: repeat(1, 1fr);
   gap: var(--space-3xl);
-  margin-top: var(--space-xxl);
-}
-
-@media (min-width: 736px) {
-  .posts {
-    margin-top: var(--space-3xl);
-  }
 }

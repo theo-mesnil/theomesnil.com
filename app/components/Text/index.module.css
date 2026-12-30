@@ -3,7 +3,10 @@
 .h2,
 .h3 {
   color: var(--color-dark-900);
-  font-weight: var(--fontWeight-bold);
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.05;
 }
 
 .h1 {
@@ -11,7 +14,7 @@
 }
 
 .h2 {
-  font-size: var(--fontSize-xl);
+  font-size: clamp(1.75rem, 3.6vw, 4rem);
 }
 
 .h3 {

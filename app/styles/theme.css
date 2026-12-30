@@ -27,13 +27,18 @@
   --fontSize-lg: 1.25rem; /* 20 */
   --fontSize-xl: 1.75rem; /* 28 */
   --fontSize-xxl: 2rem; /* 32 */
-  --fontSize-3xl: 3rem; /* 40 */
-  --fontWeight-regular: 100;
-  --fontWeight-medium: 300;
-  --fontWeight-bold: 500;
+  --fontSize-3xl: 3rem; /* 48 */
+  --fontSize-lead-sm: clamp(1.25rem, 1.7vw, 1.75rem);
+  --fontSize-lead: clamp(1.75rem, 3.4vw, 3.75rem);
+  --fontSize-hero: clamp(3.4rem, 12vw, 15rem);
+  --fontWeight-regular: 400;
+  --fontWeight-medium: 500;
+  --fontWeight-bold: 600;
 
   /* others */
-  --centered-size: 68.75rem; /* 1100 */
+  --gutter: clamp(1.25rem, 3.5vw, 4rem);
+  --section: clamp(4rem, 9vw, 9rem);
+  --header-height: 4rem;
   --radius: 0.75rem; /* 12 */
 }
 

@@ -1,8 +1,29 @@
 .heading {
-  max-width: 48rem;
+  padding: var(--space-xl) var(--gutter) var(--section);
 }
 
 .title {
-  margin-bottom: var(--space-md);
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: var(--fontSize-hero);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.95;
+  color: var(--color-dark-900);
+}
+
+.intro {
+  margin-top: var(--space-xl);
+  max-width: 24em;
+  font-size: var(--fontSize-lead-sm);
+  line-height: 1.35;
+}
+
+.intro a {
+  color: var(--color-dark-900);
+}
+
+@media (min-width: 736px) {
+  .intro {
+    margin: var(--space-3xl) 0 0 auto;
+  }
 }

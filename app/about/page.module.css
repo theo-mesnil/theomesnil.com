@@ -1,39 +1,55 @@
 .emoji {
   color: var(--color-primary);
+  white-space: nowrap;
 }
 
-.jobs {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xxl);
-}
-
-.logos {
-  display: flex;
-  gap: var(--space-xxl);
-  font-size: 2.5rem;
-  margin-bottom: var(--space-3xl);
+.life {
+  display: grid;
+  gap: var(--space-xl);
+  padding: 0 var(--gutter) var(--section);
 }
 
 .meImage {
   position: relative;
-  display: block;
-  width: 100%;
   aspect-ratio: 1 / 1;
-  margin-top: var(--space-3xl);
-  max-width: 21.875rem;
-  border-radius: var(--radius);
   overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.meImage img {
+  object-fit: cover;
+}
+
+.story {
+  font-size: var(--fontSize-lead);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-dark-900);
+}
+
+.games {
+  max-width: 34rem;
+  margin: var(--space-lg) 0;
+  font-size: var(--fontSize-md);
 }
 
 .experiences {
-  margin-top: var(--space-3xl);
+  padding: 0 var(--gutter) var(--section);
 }
 
-.life {
-  margin-top: var(--space-lg);
+.title {
+  margin-bottom: var(--space-lg);
+  font-size: var(--fontSize-lead);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-dark-900);
 }
 
-.resume {
-  margin-top: var(--space-lg);
+@media (min-width: 736px) {
+  .life {
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: center;
+  }
 }

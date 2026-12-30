@@ -1,11 +1,8 @@
 html {
-  font-size: 13px;
+  font-family: var(--font-text), sans-serif;
+  font-size: 16px;
   font-weight: var(--fontWeight-regular);
   line-height: 1.5;
-
-  @media (min-width: 736px) {
-    font-size: 16px;
-  }
 }
 
 body {

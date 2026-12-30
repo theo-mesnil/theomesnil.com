@@ -1,4 +1,5 @@
-import Text from '../Text'
+import Link from 'next/link'
+
 import styles from './index.module.css'
 import NavigationItem from './NavigationItem'
 import ThemeSelector from './ThemeSelector'
@@ -15,7 +16,9 @@ const menu = [
 export default function Header() {
   return (
     <header className={styles.header}>
-      <Text variant="h2">Théo.</Text>
+      <Link className={styles.logo} href="/">
+        Théo.
+      </Link>
       <nav className={styles.nav}>
         <ul className={styles.menu}>
           {menu.map(({ name, path }) => (

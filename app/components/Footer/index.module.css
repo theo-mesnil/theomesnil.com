@@ -1,76 +1,47 @@
 .footer {
-  max-width: var(--centered-size);
-  margin: 0 auto;
-  padding: 0 var(--space-md);
-  margin-bottom: var(--space-3xl);
+  padding: var(--section) var(--gutter);
+  background-color: var(--color-primary);
+  color: var(--color-light-900);
 }
 
-.aboutLink {
-  margin-bottom: var(--space-lg);
+.footer a {
+  color: inherit;
+}
+
+.footer svg {
+  color: inherit;
+}
+
+.footer a:focus-visible {
+  outline-color: currentColor;
+}
+
+.title {
+  font-size: var(--fontSize-lead);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .socials {
   display: flex;
-  column-gap: var(--space-sm);
-  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  margin: var(--space-lg) 0 var(--space-xl);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1;
 }
 
 .social {
-  display: flex;
-  align-items: center;
-  text-transform: capitalize;
+  font-stretch: 65%;
   text-decoration: none;
+  transition: font-stretch 300ms;
 }
 
-.socialIcon {
-  color: var(--color-dark-900);
-  font-size: var(--fontSize-xxl);
-  margin-right: var(--space-sm);
-}
-
-.socialName {
-  display: none;
-  color: var(--color-dark-700);
-  font-size: var(--fontSize-xs);
-  font-weight: var(--fontWeight-medium);
-  transition: color 200ms;
-  position: relative;
-}
-
-.socials li a .socialName::before {
-  content: '';
-  display: block;
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 0;
-  height: 1px;
-  margin-top: 1px;
-  bottom: auto;
-  top: 100%;
-  transition: 300ms;
-}
-
-.socials li:hover a .socialName::before {
-  left: 25%;
-  width: 50%;
-  background-color: var(--color-primary);
-}
-
-.social:hover .socialName {
-  color: var(--color-dark-900);
-}
-
-@media (min-width: 736px) {
-  .socials {
-    column-gap: var(--space-xl);
-  }
-
-  .socialIcon {
-    font-size: var(--fontSize-xl);
-  }
-
-  .socialName {
-    display: block;
-  }
+.social:hover,
+.social:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.1em;
 }

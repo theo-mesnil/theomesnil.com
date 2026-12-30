@@ -2,11 +2,11 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  background-color: var(--color-primary);
-  color: var(--color-light-900);
+  background-color: var(--ink, var(--color-primary));
+  color: var(--background, var(--color-light-900));
   border-radius: var(--space-rounded);
   font-weight: var(--fontWeight-medium);
-  padding: var(--space-xs) var(--space-md);
+  padding: var(--space-sm) 1.25rem;
   outline: 2px solid transparent;
   outline-offset: 0px;
   transition:
@@ -24,6 +24,6 @@
 
 .button:hover .item,
 .button:focus-visible .item {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--ink, var(--color-primary));
   outline-offset: var(--space-xxs);
 }

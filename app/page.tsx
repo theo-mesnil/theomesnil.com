@@ -1,66 +1,51 @@
-import flyTogetherImage from '../public/projects/fly-together.jpg'
-import theomesnilImage from '../public/projects/theo-mesnil.jpg'
-import welcomeUiImage from '../public/projects/welcome-ui.jpg'
-import whatToWatchImage from '../public/projects/what-to-watch.jpg'
+import ArrowLink from './components/ArrowLink'
 import Heading from './components/Heading'
-import Text from './components/Text'
 import styles from './page.module.css'
-import Project, { ProjectProps } from './Project'
+import Project from './Project'
+import { projects } from './projects'
 
-const projects: ProjectProps[] = [
+const previously = [
   {
-    description:
-      'Customizable design system library made with react, typescript, tailwindcss and ariakit.',
-    github: 'WTTJ/welcome-ui',
-    image: welcomeUiImage,
-    name: 'Welcome UI',
-    stars: '~650',
-    website: 'https://www.welcome-ui.com',
+    company: 'Welcome to the Jungle',
+    dates: '2019 – 2026',
+    work: 'Senior Front-End Developer. Tech owner of a product team, and the design system above.',
   },
   {
-    appleStore: 'flytogether-ivao-companion/id6761731133',
-    description:
-      'A place for virtual pilots to connect, organize flights together, and share their passion',
-    googlePlay: 'com.theomesnil.FlyTogether',
-    image: flyTogetherImage,
-    name: 'FlyTogether',
+    company: 'Leboncoin',
+    dates: '2017 – 2019',
+    work: 'Moved the ad page, the ad deposit funnel and holiday bookings from a legacy app to React.',
   },
   {
-    appleStore: 'whattowatch-votre-guide-ultime/id6761733801',
-    description: 'WhatToWatch is the simplest and fastest way to discover movies and series',
-    googlePlay: 'com.theomesnil.WhatToWatch',
-    image: whatToWatchImage,
-    name: 'WhatToWatch',
-  },
-  {
-    description: 'This website is open source, you can check the code source on github :)',
-    github: 'theo-mesnil/theomesnil.com',
-    image: theomesnilImage,
-    name: 'theomesnil.com',
-    stars: '3',
+    company: 'Canal+',
+    dates: '2013 – 2017',
+    work: 'Migrated myCanal to React and created the C8 and CSTAR replay platform.',
   },
 ]
 
 export default function Home() {
   return (
     <>
-      <section>
-        <Heading title="Lead Front-End Developer in Paris who likes interfaces 🌞">
-          With a decade of experience as a front-end developer, I bring a deep passion for crafting
-          engaging web and mobile interfaces and enhancing user experiences with ReactJS, React
-          Native and Typescript. I take pride in my contributions to projects such as MyCanal, the
-          migration of Leboncoin and the design system for Welcome to the Jungle. I enjoy
-          contributing to both product and technical decisions and actively participating in shaping
-          future developments.
-        </Heading>
-      </section>
-      <section className={styles.projectsSection}>
-        <Text variant="section">Projects</Text>
-        <div className={styles.projects}>
-          {projects.map(project => (
-            <Project {...project} key={`project_${project.github}`} />
+      <Heading title="Lead front-end developer in Paris who likes interfaces 🌞">
+        I’m Théo. For more than ten years I’ve been building web and mobile interfaces with React,
+        React Native and TypeScript, at work and on my own time. Here is what I’ve made.
+      </Heading>
+      {projects.map(project => (
+        <Project {...project} key={project.id} />
+      ))}
+      <section className={styles.previously}>
+        <h2 className={styles.title}>Before that</h2>
+        <ul>
+          {previously.map(({ company, dates, work }) => (
+            <li className={styles.job} key={company}>
+              <h3 className={styles.company}>{company}</h3>
+              <p className={styles.dates}>{dates}</p>
+              <p className={styles.work}>{work}</p>
+            </li>
           ))}
-        </div>
+        </ul>
+        <ArrowLink href="/about" isNextLink>
+          The full story
+        </ArrowLink>
       </section>
     </>
   )

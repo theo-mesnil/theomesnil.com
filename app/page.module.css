@@ -1,19 +1,47 @@
-.projectsSection {
-  margin-top: var(--space-3xl);
+.previously {
+  padding: var(--section) var(--gutter);
 }
 
-.projects {
+.title {
+  font-size: var(--fontSize-lead);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-dark-900);
+}
+
+.job {
   display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: var(--space-lg);
+  gap: var(--space-xs) var(--space-xl);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-dark-100);
 }
 
-@media (min-width: 736px) {
-  .projectsSection {
-    margin-top: 8rem;
-  }
+.previously ul {
+  margin: var(--space-lg) 0 var(--space-xl);
+}
 
-  .projects {
-    grid-template-columns: repeat(2, 1fr);
+.company {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.6vw, 6.5rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-dark-900);
+}
+
+.dates {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--color-dark-900);
+}
+
+.work {
+  max-width: 30rem;
+}
+
+@media (min-width: 960px) {
+  .job {
+    grid-template-columns: 1fr 7rem 24rem;
+    align-items: baseline;
   }
 }

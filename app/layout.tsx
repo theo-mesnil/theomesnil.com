@@ -1,7 +1,7 @@
 import { ThemeProvider } from 'next-themes'
 
 import Analytics from './components/Analytics'
-import { robotoFont } from './components/Fonts'
+import { displayFont, textFont } from './components/Fonts'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Main from './components/Main'
@@ -11,7 +11,11 @@ import './styles/global.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html className={robotoFont.className} lang="en" suppressHydrationWarning>
+    <html
+      className={`${displayFont.variable} ${textFont.variable}`}
+      lang="en"
+      suppressHydrationWarning
+    >
       <head>
         <title>Théo Mesnil / Lead Front-End Developer in Paris</title>
         <meta

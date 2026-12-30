@@ -1,4 +1,3 @@
-import ArrowLink from '../components/ArrowLink'
 import Text from '../components/Text'
 import styles from './Experience.module.css'
 
@@ -24,9 +23,13 @@ export default function Experience({
   subJobs,
 }: ExperienceProps) {
   return (
-    <article>
+    <article className={styles.experience}>
       <div>
-        <ArrowLink href={link}>{company}</ArrowLink>
+        <h3 className={styles.company}>
+          <a href={link} rel="noopener noreferrer" target="_blank">
+            {company}
+          </a>
+        </h3>
         <Text as="div" className={styles.subtitle} variant="xs">
           {getDateFormatted(startDate)} / {endDate ? getDateFormatted(endDate) : 'Now'}
           {` (${yearsAndMonthsBetweenDates(startDate, endDate)})`}
@@ -89,7 +92,7 @@ function yearsAndMonthsBetweenDates(startDate: string, endDate?: string) {
   const end = endDate ? new Date(endDate) : new Date()
 
   const monthsBetweenDates =
-    (end.getFullYear() - start.getFullYear()) * 12 - start.getMonth() + end.getMonth()
+    (end.getFullYear() - start.getFullYear()) * 12 - start.getMonth() + end.getMonth() + 1
 
   if (monthsBetweenDates < 12) return `${monthsBetweenDates}m`
 
@@ -98,5 +101,5 @@ function yearsAndMonthsBetweenDates(startDate: string, endDate?: string) {
 
   if (months === 0) return `${years}y`
 
-  return `${years}y ${months + 1}m`
+  return `${years}y ${months}m`
 }
