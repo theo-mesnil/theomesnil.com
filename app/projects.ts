@@ -109,7 +109,7 @@ export const projects: ProjectType[] = [
   },
   {
     body: [
-      'I joined PMU in February 2026 as Lead Front-End Developer. I work on its mobile app, in React Native and TypeScript.',
+      'I joined PMU in February 2026 as Lead Front-End Developer. I work on PMU PLAY, its mobile app, in React Native and TypeScript.',
     ],
     colors: { background: '#00573c', ink: '#ffffff' },
     facts: [
